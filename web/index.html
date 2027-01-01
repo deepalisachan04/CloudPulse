@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudPulse · Operations</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/ui.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<strong><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#ccfc72"/><path d="M4 19h7l4-11 6 20 4-12 2 3h5" stroke="#163e36" stroke-width="2.6" fill="none"/></svg>CloudPulse</strong>
+<button hidden id="logout">Sign out</button></div></header>
+<main class="wrap">
+<p id="error" role="alert"></p>
+<form id="login" class="panel">
+<small>OPERATOR ACCESS</small><h1>Service dashboard</h1>
+<p>Enter the operator key from your server terminal.</p>
+<label>Operator key<input required type="password" id="key" autocomplete="current-password"></label>
+<button class="primary">Open dashboard →</button>
+</form>
+<section id="dashboard" hidden>
+<div class="between"><div><small id="clock"></small><h1>Service health</h1></div>
+<button class="primary" id="add">＋ Add service</button></div>
+<div id="stats"></div>
+<nav><button id="services" aria-pressed="true">Services</button><button id="issues" aria-pressed="false">Incidents</button></nav>
+<div id="list" class="panel"></div>
+<p id="legend"></p>
+</section>
+</main>
+<dialog id="dialog">
+<button id="close" aria-label="Close">×</button>
+<div id="detail"></div>
+<p id="warning" role="alert"></p>
+</dialog>
+</body></html>
