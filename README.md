@@ -1,5 +1,7 @@
 # CloudPulse
 
+[**Try the interactive demo**](https://cloudpulse-sachan.onrender.com/) · No sign-in required. The free server may take a minute to wake up.
+
 A single-operator service monitor with a built-in outage lab. Run it on a laptop, watch an HTTP service fail, acknowledge the incident, and check that recovery closes it automatically. No cloud account, paid API or frontend build required.
 
 ![CloudPulse dashboard with five simulated services and their recent checks](docs/dashboard.png)
