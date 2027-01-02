@@ -1,9 +1,10 @@
 # API and verification
 
-Run [CloudPulse](../README.md) first. All URLs are relative to `http://127.0.0.1:8000`. Send `Authorization: Bearer <operator key>` except on the report route, where you supply that service's token. Use JSON for request bodies. The generated [OpenAPI schema](http://127.0.0.1:8000/openapi.json) is available while the server runs.
+Run [CloudPulse](../README.md) first. All URLs are relative to `http://127.0.0.1:8000`. Send `Authorization: Bearer <operator key>` except on the public health probe and the report route, where you supply that service's token. Use JSON for request bodies. The generated [OpenAPI schema](http://127.0.0.1:8000/openapi.json) is available while the server runs.
 
 | Method and path | Request body | Successful result |
 | --- | --- | --- |
+| GET /healthz | None | 200 · watchdog recent and storage readable, otherwise 503 |
 | GET /api/overview | None | 200 · now, services and incidents |
 | POST /api/services | `{"name":"Orders","period":30}` | 201 · id and one-time token |
 | POST /api/services/{sid}/rotate | None | 200 · id and new token. Old token stops working. |
@@ -57,6 +58,8 @@ On macOS or Linux substitute `.venv/bin/python` for the Windows interpreter path
 | Evidence | What it checks |
 | --- | --- |
 | [test_app.py](../test_app.py) · nine tests | Authorization boundaries, token replacement, strict input validation, lifecycle, deadline boundary, late arrival, simultaneous failures, retention across reopening and percentile math |
+| [test_demo.py](../test_demo.py) · two tests | Hosted drill guide, session isolation, reset and operator restrictions |
+| [test_monitor.py](../test_monitor.py) · six tests | Watchdog freshness, timeout, transitions, deduplication, delivery retry and mocked Telegram request |
 | [browser_test.py](../browser_test.py) · one scenario | Launches real Uvicorn and Chromium, signs in, simulates an outage, acknowledges it, saves literal HTML-like text, reopens the incident, restores service and creates a monitor. Probes a local 404 and 200, checks a 390-pixel viewport, waits for real silence and signs out. |
 | [Three-process lab](LAB.md) | Exercises the standalone agent loop against a separate server. Stop and restart the target, then stop the agent. |
 

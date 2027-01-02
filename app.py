@@ -42,10 +42,14 @@ def create_app(path, key, demo=True):
     if len(key.strip()) < 16 or not key.isascii() or key.strip() != key:
         raise ValueError("Use an ASCII operator key of 16+ characters without surrounding spaces")
 
+    last_tick = None
+
     async def watchdog():
+        nonlocal last_tick
         while True:
             try:
                 await asyncio.to_thread(tick, path)
+                last_tick = time.monotonic()
             except sqlite3.Error:
                 logging.exception("Watchdog database error")
             await asyncio.sleep(1)
@@ -74,6 +78,17 @@ def create_app(path, key, demo=True):
             raise HTTPException(401, "Check your operator key")
 
     admin = [Depends(operator)]
+
+    @api.get("/healthz")
+    def health():
+        if last_tick is None or time.monotonic() - last_tick > 10:
+            raise HTTPException(503, "Watchdog unavailable")
+        try:
+            with transaction(path, False) as db:
+                db.execute("SELECT id FROM services LIMIT 1").fetchone()
+        except sqlite3.Error:
+            raise HTTPException(503, "Storage unavailable") from None
+        return {"status": "ok"}
 
     @api.get("/api/overview", dependencies=admin)
     def dashboard():

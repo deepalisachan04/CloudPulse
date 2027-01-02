@@ -5,6 +5,14 @@ from demo import app
 
 
 class Sandbox(unittest.TestCase):
+    def test_guide(self):
+        with TestClient(app, base_url="https://testserver") as client:
+            for route in ("/", "/index.html"):
+                html = client.get(route).text
+                self.assertIn("How to finish the drill", html)
+                self.assertIn('id="login" hidden', html)
+                self.assertIn('data-demo', html)
+
     def test_isolation_and_reset(self):
         with TestClient(app, base_url="https://testserver") as client:
             self.assertIn("data-demo", client.get("/").text)

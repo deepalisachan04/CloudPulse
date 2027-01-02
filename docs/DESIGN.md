@@ -91,7 +91,7 @@ Reports are not idempotent. Replaying one counts another sample. Retries of ackn
 
 ## Limits and next design
 
-- **Single point of failure.** A dead CloudPulse process cannot alert on itself. A separate external monitor would need to check it. The UI currently shows incidents only. There is no SMS or email delivery.
+- **Single point of failure.** A dead CloudPulse process cannot alert on itself. The [observer](ALERTS.md) runs separately and checks for a recent watchdog tick and readable storage. It supports console and optional Telegram delivery. A host failure still needs an outside monitor.
 - **Scale.** Each overview loads all incidents and notes through multiple queries. Sorting up to 120 values per service is bounded, but incident history grows. Start by paginating incidents, batching related queries and pruning old history. At larger scale use PostgreSQL, an indexed deadline queue, worker leases and deduplicated delivery through an outbox.
 - **Trust.** A shared operator key provides no individual attribution. The token digest design assumes high-entropy random tokens. Secrets travel in bearer headers. Use loopback only. Before remote access add TLS, individual accounts, roles, rate limits, audit logs and secret management. Protect the database and terminal output.
 - **Signal quality.** A single failed report opens an incident. A single success resolves it. This is easy to demonstrate and can be noisy. A production policy could require consecutive failures and consecutive recoveries, with the detection delay evaluated explicitly.

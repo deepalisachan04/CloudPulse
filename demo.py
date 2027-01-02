@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from app import Drill, Note
 from engine import demo_sample, initialize, overview, tick, transaction
 
+WEB = Path(__file__).parent / "web"
 sessions = {}
 cookie = "__Host-cloudpulse"
 
@@ -134,11 +135,14 @@ async def reset(request: Request):
 
 @app.get("/")
 async def home():
-    html = Path("web/index.html").read_text()
+    html = (WEB / "index.html").read_text(encoding="utf-8")
     return HTMLResponse(html.replace('<html lang="en">','<html lang="en" data-demo>').replace(
         'id="login"', 'id="login" hidden').replace('id="dashboard" hidden>',
-        'id="dashboard" hidden><p><b>Interactive demo</b> · Select a service to simulate an outage. '
-        'Use fictional notes only. This session is temporary.</p>'))
+        'id="dashboard" hidden><p><b>Interactive demo</b> · Try API Gateway → Simulate outage, then open Incidents to acknowledge it. '
+        'Use fictional notes only. This session is temporary.</p>'
+        '<details><summary>How to finish the drill</summary><p>Reopen the incident, save a note, reopen it and select '
+        'View service → Restore service. Check the timeline for recovery. Reset demo starts over.</p>'
+        '<p><a href="https://github.com/deepalisachan04/CloudPulse">Source code and walkthrough</a></p></details>'))
 
 
 @app.get("/index.html")
@@ -146,4 +150,4 @@ async def index():
     return await home()
 
 
-app.mount("/", StaticFiles(directory="web"))
+app.mount("/", StaticFiles(directory=WEB))

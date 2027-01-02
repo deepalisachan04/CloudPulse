@@ -1,6 +1,6 @@
 # CloudPulse
 
-[**Try the interactive demo**](https://cloudpulse-sachan.onrender.com/) · No sign-in required. The free server may take a minute to wake up.
+[**Try the interactive demo**](https://cloudpulse-sachan.onrender.com/) · [Watch the 55-second walkthrough](docs/CloudPulse-Walkthrough.mp4) · No sign-in required. The free server may take a minute to wake up.
 
 A single-operator service monitor with a built-in outage lab. Run it on a laptop, watch an HTTP service fail, acknowledge the incident, and check that recovery closes it automatically. No cloud account, paid API or frontend build required.
 
@@ -8,7 +8,11 @@ A single-operator service monitor with a built-in outage lab. Run it on a laptop
 
 **What the screenshot means** · Checkout is healthy now, even though three recent checks failed. Its success rate is 57/60 = 95%. The green and coral strips show the latest 40 observations. All five preloaded services are simulations.
 
-## Start here
+## Try the hosted drill
+
+Select **API Gateway → Simulate outage**. Under **Incidents**, acknowledge the new incident. Notice that only four services are healthy. Reopen the incident and choose **View service → Restore service**. Verify the recovery in the timeline. Each visitor gets a separate sandbox.
+
+## Start locally
 
 Use Python 3.12. If the repository is private, sign into GitHub first or use Code → Download ZIP and open the extracted folder.
 
@@ -42,6 +46,10 @@ Open [localhost](http://127.0.0.1:8000), paste the temporary operator key printe
 4. Open that incident again and choose **View service → Restore service**. Look for the recovery time in the timeline.
 5. Try [the real HTTP exercise](docs/LAB.md) to see the difference between a failed check and an agent that stops sending data.
 
+## Verification
+
+Install `requirements-dev.txt` in the same environment and run `python -m unittest -v` with its interpreter. The 17 tests cover the operator API, isolated sandbox and independent observer. The separate [browser scenario](docs/API.md) requires Chromium.
+
 ## Study path
 
 | Read | Practise |
@@ -52,7 +60,7 @@ Open [localhost](http://127.0.0.1:8000), paste the temporary operator key printe
 
 ## Scope
 
-FastAPI serves a vanilla JavaScript dashboard and REST endpoints. SQLite stores observations, incidents and notes. A Python agent measures HTTP health from wherever it runs. This is a local learning project with a shared operator key. Local mode has no external paging, multi-user accounts or cloud provider integration. Keep the local operator server bound to loopback. See the design guide for scaling and security trade-offs.
+FastAPI serves a vanilla JavaScript dashboard and REST endpoints. SQLite stores observations, incidents and notes. A Python agent measures HTTP health from wherever it runs. This is a local learning project with a shared operator key. An optional [independent observer](docs/ALERTS.md) checks the watchdog and reports real incidents to the console or Telegram. Local mode uses one operator account. Keep the local operator server bound to loopback. See the design guide for scaling and security trade-offs.
 
 ## Hosted demo
 
